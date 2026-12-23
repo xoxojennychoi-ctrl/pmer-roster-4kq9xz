@@ -192,8 +192,8 @@ button.badge-btn{border:0;cursor:pointer;font-family:inherit;padding:0 9px}
 .formula{font-variant-numeric:tabular-nums}
 
 /* ── 요약 ─────────────────────────────── */
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 14px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:10px;margin-bottom:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 14px;display:flex;flex-direction:column;justify-content:center;min-height:108px;min-width:0}
 .tile .k{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .tile .v{margin:4px 0 0;font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.15}
 .tile .v small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
@@ -1082,7 +1082,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
       '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
-      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v">서울 ' + seoulN + ' <small>· 경기 ' + gyeonggiN + (overseasN ? ' · 해외 ' + overseasN : '') + (regionMiss ? ' · 미기재 ' + regionMiss : '') + '</small></p></div>' +
+      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:17px;letter-spacing:-0.03em;white-space:nowrap">서울 ' + seoulN + '<small style="font-size:12px;letter-spacing:-0.02em;margin-left:3px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
     '</div>' +
 
     /* ① 권역별 네트워킹 */
