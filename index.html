@@ -365,7 +365,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     <p class="eyebrow">한양대 부동산융합대학원</p>
     <h1>PM'er 명부 <span>· 월별 생일자</span></h1>
     <p class="hero-badge">총원 <b>60명</b> <span>· 모임장 1명 · 관리자 8명</span></p>
-    <p class="hero-meta">총원 <strong>60</strong>명 &nbsp;·&nbsp; 생일 확인 <strong>59/60</strong> &nbsp;·&nbsp; 2026. 12. 23 업데이트</p>
+    <p class="hero-meta">총원 <strong>60</strong>명 &nbsp;·&nbsp; 생일 확인 <strong>59/60</strong> &nbsp;·&nbsp; 2026. 12. 24 업데이트</p>
   </div>
 </header>
 
@@ -445,7 +445,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     <!-- ③ 권역별 -->
     <section id="panel-region" class="panel" role="tabpanel" aria-labelledby="tab-region" hidden>
       <h2 class="section-title">권역별 네트워킹</h2>
-      <p class="section-desc">CBD · GBD · YBD · 서울 기타 · 경기 · 미기재 <b>6개 권역</b>으로 60명 전원을 묶어 서로 연결될 수 있게 정리했습니다. 멤버 이름을 누르면 <b>연락처 창(전화·메일)</b>, <b>명부에서 보기</b>를 누르면 그 권역으로 필터된 <b>전체 명부</b>가 열립니다. · 2026. 12. 23 업데이트</p>
+      <p class="section-desc">CBD · GBD · YBD · 서울 기타 · 경기 · 미기재 <b>6개 권역</b>으로 60명 전원을 묶어 서로 연결될 수 있게 정리했습니다. 멤버 이름을 누르면 <b>연락처 창(전화·메일)</b>, <b>명부에서 보기</b>를 누르면 그 권역으로 필터된 <b>전체 명부</b>가 열립니다. · 2026. 12. 24 업데이트</p>
       <div id="region-body"></div>
       <div class="footnote" id="region-notes">
         <p>※ <b>권역 분류는 엑셀 ‘근무지’ 및 주소1·주소2 근거</b>로 정리했습니다.</p>
@@ -456,7 +456,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     <!-- ④ 업종별 -->
     <section id="panel-industry" class="panel" role="tabpanel" aria-labelledby="tab-industry" hidden>
       <h2 class="section-title">업종별 네트워킹</h2>
-      <p class="section-desc"><b>부동산 업종별</b> 카드와 <b>권역 × 업종 교차 매트릭스</b>, 전공·기수 참고 통계를 모았습니다. 멤버 이름을 누르면 <b>연락처 창(전화·메일)</b>, <b>명부에서 보기</b>나 매트릭스 셀을 누르면 해당 조건으로 필터된 <b>전체 명부</b>가 열립니다. · 2026. 12. 23 업데이트</p>
+      <p class="section-desc"><b>부동산 업종별</b> 카드와 <b>권역 × 업종 교차 매트릭스</b>, 전공·기수 참고 통계를 모았습니다. 멤버 이름을 누르면 <b>연락처 창(전화·메일)</b>, <b>명부에서 보기</b>나 매트릭스 셀을 누르면 해당 조건으로 필터된 <b>전체 명부</b>가 열립니다. · 2026. 12. 24 업데이트</p>
       <div id="industry-body"></div>
       <div class="footnote" id="industry-notes">
         <p>※ <b>업종 분류는 엑셀 ‘업무분야’ 및 회사명·직함 근거</b>로 정리했습니다.</p>
@@ -516,7 +516,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
 
 <footer class="page-foot">
   <div class="wrap">
-    한양대 부융원 PM'er 명부 · 월별 생일자 · 권역별·업종별 네트워킹 &nbsp;|&nbsp; 총원 60명 &nbsp;|&nbsp; 2026. 12. 23 업데이트 &nbsp;|&nbsp; 오프라인에서도 열리는 단일 HTML 파일
+    한양대 부융원 PM'er 명부 · 월별 생일자 · 권역별·업종별 네트워킹 &nbsp;|&nbsp; 총원 60명 &nbsp;|&nbsp; 2026. 12. 24 업데이트 &nbsp;|&nbsp; 오프라인에서도 열리는 단일 HTML 파일
   </div>
 </footer>
 
@@ -1073,6 +1073,10 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   var topZone = ZONES.reduce(function(a, z){ return z.count > a.count ? z : a; }, ZONES[0]);
   var topInd = INDS.reduce(function(a, i){ return i.count > a.count ? i : a; }, INDS[0]);
   var topIndShort = topInd.name.split("·").slice(0, 2).join("·");
+  var _zc = {}; RECORDS.forEach(function(r){ if(r.zone && r.zone !== '미기재') _zc[r.zone] = (_zc[r.zone]||0)+1; });
+  var _zList = Object.keys(_zc).map(function(k){ return {key:k, count:_zc[k]}; }).sort(function(a,b){ return b.count-a.count; });
+  var topZone = _zList[0] || {key:'-', count:0};
+  var _zSub = _zList.slice(1,3).map(function(z){ return z.key + ' ' + z.count + '명'; }).join(' · ');
   var maxComboN = COMBOS.length ? COMBOS[0].count : 0;
   var maxComboCnt = COMBOS.filter(function(c){ return c.count === maxComboN && c.zone !== "미기재" && c.industry !== "미기재"; }).length;
 
@@ -1132,15 +1136,15 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   $("industry-body").innerHTML =
     '<div class="tiles">' +
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
-      '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">7개 업종 전원 분류</p></div>' +
+      '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
       '<div class="tile hot"><p class="k">최다 업종</p><p class="v">' + esc(topIndShort) + ' <small>' + topInd.count + '명</small></p><p class="tile-note">' + esc(topInd.name) + '</p></div>' +
-      '<div class="tile"><p class="k">생일 확인</p><p class="v">' + (TOTAL - unknownBirth.length) + '<small> / ' + TOTAL + ' · 미확인 ' + unknownBirth.length + '</small></p></div>' +
+      '<div class="tile"><p class="k">최다 권역</p><p class="v">' + esc(topZone.key) + ' <small>' + topZone.count + '명</small></p><p class="tile-note">' + esc(_zSub) + '</p></div>' +
     '</div>' +
 
     /* ① 업종별 네트워킹 */
     '<section class="panelbox" id="industry-net" aria-labelledby="ind-net-title">' +
       '<div class="net-head"><h3 id="ind-net-title">① 부동산 업종별 네트워킹 <span class="net-kicker">' + INDS.length + '개 업종 · ' + isum + '명</span></h3>' +
-      '<p class="net-note">회사명·부서·직함 표기를 근거로 묶은 7개 업종입니다. 이름을 누르면 연락처 창, <b>명부에서 보기 →</b>를 누르면 그 업종으로 필터된 전체 명부가 열립니다.</p></div>' +
+      '<p class="net-note">회사명·부서·직함 표기를 근거로 묶은 6개 업종입니다. 이름을 누르면 연락처 창, <b>명부에서 보기 →</b>를 누르면 그 업종으로 필터된 전체 명부가 열립니다.</p></div>' +
       '<div class="net-grid" id="ind-grid">' + indCardsHtml() + '</div>' +
     '</section>' +
 
