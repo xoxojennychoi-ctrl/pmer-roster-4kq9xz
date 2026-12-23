@@ -1073,20 +1073,16 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   var topZone = ZONES.reduce(function(a, z){ return z.count > a.count ? z : a; }, ZONES[0]);
   var topInd = INDS.reduce(function(a, i){ return i.count > a.count ? i : a; }, INDS[0]);
   var topIndShort = topInd.name.split("·").slice(0, 2).join("·");
-  var _zc = {}; RECORDS.forEach(function(r){ if(r.zone && r.zone !== '미기재') _zc[r.zone] = (_zc[r.zone]||0)+1; });
-  var _zList = Object.keys(_zc).map(function(k){ return {key:k, count:_zc[k]}; }).sort(function(a,b){ return b.count-a.count; });
-  var topZone = _zList[0] || {key:'-', count:0};
-  var _zSub = _zList.slice(1,3).map(function(z){ return z.key + ' ' + z.count + '명'; }).join(' · ');
   var maxComboN = COMBOS.length ? COMBOS[0].count : 0;
   var maxComboCnt = COMBOS.filter(function(c){ return c.count === maxComboN && c.zone !== "미기재" && c.industry !== "미기재"; }).length;
 
   /* ③ 권역별 탭 */
   $("region-body").innerHTML =
     '<div class="tiles">' +
-      '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
-      '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
-      '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
-      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v">서울 ' + seoulN + ' <small>· 경기 ' + gyeonggiN + (overseasN ? ' · 해외 ' + overseasN : '') + (regionMiss ? ' · 미기재 ' + regionMiss : '') + '</small></p></div>' +
+      '<div class="tile hot"><p class="k">GBD</p><p class="v">' + _zGbd + '<small>명 · ' + _pct(_zGbd) + '</small></p><p class="tile-note">강남·서초</p></div>' +
+      '<div class="tile"><p class="k">CBD</p><p class="v">' + _zCbd + '<small>명 · ' + _pct(_zCbd) + '</small></p><p class="tile-note">종로·중구</p></div>' +
+      '<div class="tile"><p class="k">YBD</p><p class="v">' + _zYbd + '<small>명 · ' + _pct(_zYbd) + '</small></p><p class="tile-note">영등포·여의도</p></div>' +
+      '<div class="tile"><p class="k">기타·경기</p><p class="v">' + _zEtc + '<small>명 · ' + _pct(_zEtc) + '</small></p><p class="tile-note">서울 기타 ' + _zSe + ' · 경기 ' + _zGg + (_zMs ? ' · 미기재 ' + _zMs : '') + '</p></div>' +
     '</div>' +
 
     /* ① 권역별 네트워킹 */
@@ -1135,10 +1131,10 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   /* ④ 업종별 탭 */
   $("industry-body").innerHTML =
     '<div class="tiles">' +
-      '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
-      '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
-      '<div class="tile hot"><p class="k">최다 업종</p><p class="v">' + esc(topIndShort) + ' <small>' + topInd.count + '명</small></p><p class="tile-note">' + esc(topInd.name) + '</p></div>' +
-      '<div class="tile"><p class="k">최다 권역</p><p class="v">' + esc(topZone.key) + ' <small>' + topZone.count + '명</small></p><p class="tile-note">' + esc(_zSub) + '</p></div>' +
+      '<div class="tile hot"><p class="k">자산운영·PM</p><p class="v">' + _iPm + '<small>명 · ' + _pct(_iPm) + '</small></p><p class="tile-note">자산운영·PM·FM·중개</p></div>' +
+      '<div class="tile"><p class="k">자산운용·리츠</p><p class="v">' + _iAm + '<small>명 · ' + _pct(_iAm) + '</small></p><p class="tile-note">자산운용·리츠</p></div>' +
+      '<div class="tile"><p class="k">개발·시행·신탁</p><p class="v">' + _iDv + '<small>명 · ' + _pct(_iDv) + '</small></p><p class="tile-note">부동산 개발·시행·신탁</p></div>' +
+      '<div class="tile"><p class="k">일반·자문·금융</p><p class="v">' + _iEtc + '<small>명 · ' + _pct(_iEtc) + '</small></p><p class="tile-note">일반기업 ' + _iGen + ' · 자문 ' + _iAdv + ' · 투금 ' + _iFin + '</p></div>' +
     '</div>' +
 
     /* ① 업종별 네트워킹 */
