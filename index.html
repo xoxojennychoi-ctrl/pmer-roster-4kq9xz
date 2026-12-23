@@ -1076,6 +1076,18 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   var maxComboN = COMBOS.length ? COMBOS[0].count : 0;
   var maxComboCnt = COMBOS.filter(function(c){ return c.count === maxComboN && c.zone !== "미기재" && c.industry !== "미기재"; }).length;
 
+  var _zc = {}; RECORDS.forEach(function(r){ var zk = r.zone || '미기재'; _zc[zk] = (_zc[zk]||0)+1; });
+  var _zGbd = _zc['GBD'] || 0, _zCbd = _zc['CBD'] || 0, _zYbd = _zc['YBD'] || 0;
+  var _zSe = _zc['서울 기타'] || 0, _zGg = _zc['경기'] || 0, _zMs = _zc['미기재'] || 0;
+  var _zEtc = _zSe + _zGg + _zMs;
+  var _pct = function(n){ return (TOTAL ? (n * 100 / TOTAL).toFixed(1) : '0.0') + '%'; };
+  var _ic = {}; RECORDS.forEach(function(r){ var ik = r.industry || '미분류'; _ic[ik] = (_ic[ik]||0)+1; });
+  var _iPm = _ic['자산운영·PM·FM·중개'] || 0;
+  var _iAm = _ic['자산운용·리츠'] || 0;
+  var _iDv = _ic['부동산 개발·시행·신탁'] || 0;
+  var _iGen = _ic['일반기업·비부동산'] || 0, _iAdv = _ic['법무·감정평가·자문'] || 0, _iFin = _ic['투자금융·은행·대출'] || 0;
+  var _iEtc = _iGen + _iAdv + _iFin;
+
   /* ③ 권역별 탭 */
   $("region-body").innerHTML =
     '<div class="tiles">' +
