@@ -1076,25 +1076,13 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   var maxComboN = COMBOS.length ? COMBOS[0].count : 0;
   var maxComboCnt = COMBOS.filter(function(c){ return c.count === maxComboN && c.zone !== "미기재" && c.industry !== "미기재"; }).length;
 
-  var _zc = {}; RECORDS.forEach(function(r){ var zk = r.zone || '미기재'; _zc[zk] = (_zc[zk]||0)+1; });
-  var _zGbd = _zc['GBD'] || 0, _zCbd = _zc['CBD'] || 0, _zYbd = _zc['YBD'] || 0;
-  var _zSe = _zc['서울 기타'] || 0, _zGg = _zc['경기'] || 0, _zMs = _zc['미기재'] || 0;
-  var _zEtc = _zSe + _zGg + _zMs;
-  var _pct = function(n){ return (TOTAL ? (n * 100 / TOTAL).toFixed(1) : '0.0') + '%'; };
-  var _ic = {}; RECORDS.forEach(function(r){ var ik = r.industry || '미분류'; _ic[ik] = (_ic[ik]||0)+1; });
-  var _iPm = _ic['자산운영·PM·FM·중개'] || 0;
-  var _iAm = _ic['자산운용·리츠'] || 0;
-  var _iDv = _ic['부동산 개발·시행·신탁'] || 0;
-  var _iGen = _ic['일반기업·비부동산'] || 0, _iAdv = _ic['법무·감정평가·자문'] || 0, _iFin = _ic['투자금융·은행·대출'] || 0;
-  var _iEtc = _iGen + _iAdv + _iFin;
-
   /* ③ 권역별 탭 */
   $("region-body").innerHTML =
     '<div class="tiles">' +
-      '<div class="tile hot"><p class="k">GBD</p><p class="v">' + _zGbd + '<small>명 · ' + _pct(_zGbd) + '</small></p><p class="tile-note">강남·서초</p></div>' +
-      '<div class="tile"><p class="k">CBD</p><p class="v">' + _zCbd + '<small>명 · ' + _pct(_zCbd) + '</small></p><p class="tile-note">종로·중구</p></div>' +
-      '<div class="tile"><p class="k">YBD</p><p class="v">' + _zYbd + '<small>명 · ' + _pct(_zYbd) + '</small></p><p class="tile-note">영등포·여의도</p></div>' +
-      '<div class="tile"><p class="k">기타·경기</p><p class="v">' + _zEtc + '<small>명 · ' + _pct(_zEtc) + '</small></p><p class="tile-note">서울 기타 ' + _zSe + ' · 경기 ' + _zGg + (_zMs ? ' · 미기재 ' + _zMs : '') + '</p></div>' +
+      '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
+      '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
+      '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
+      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v">서울 ' + seoulN + ' <small>· 경기 ' + gyeonggiN + (overseasN ? ' · 해외 ' + overseasN : '') + (regionMiss ? ' · 미기재 ' + regionMiss : '') + '</small></p></div>' +
     '</div>' +
 
     /* ① 권역별 네트워킹 */
@@ -1143,10 +1131,10 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   /* ④ 업종별 탭 */
   $("industry-body").innerHTML =
     '<div class="tiles">' +
-      '<div class="tile hot"><p class="k">자산운영·PM</p><p class="v">' + _iPm + '<small>명 · ' + _pct(_iPm) + '</small></p><p class="tile-note">자산운영·PM·FM·중개</p></div>' +
-      '<div class="tile"><p class="k">자산운용·리츠</p><p class="v">' + _iAm + '<small>명 · ' + _pct(_iAm) + '</small></p><p class="tile-note">자산운용·리츠</p></div>' +
-      '<div class="tile"><p class="k">개발·시행·신탁</p><p class="v">' + _iDv + '<small>명 · ' + _pct(_iDv) + '</small></p><p class="tile-note">부동산 개발·시행·신탁</p></div>' +
-      '<div class="tile"><p class="k">일반·자문·금융</p><p class="v">' + _iEtc + '<small>명 · ' + _pct(_iEtc) + '</small></p><p class="tile-note">일반기업 ' + _iGen + ' · 자문 ' + _iAdv + ' · 투금 ' + _iFin + '</p></div>' +
+      '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
+      '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
+      '<div class="tile hot"><p class="k">최다 업종</p><p class="v">' + esc(topIndShort) + ' <small>' + topInd.count + '명</small></p><p class="tile-note">' + esc(topInd.name) + '</p></div>' +
+      '<div class="tile"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p><p class="tile-note">' + esc(ZONES.filter(function(z){ return z.name !== topZone.name && z.name !== '미기재'; }).sort(function(a,b){ return b.count - a.count; }).slice(0,2).map(function(z){ return z.name + ' ' + z.count + '명'; }).join(' · ')) + '</p></div>' +
     '</div>' +
 
     /* ① 업종별 네트워킹 */
