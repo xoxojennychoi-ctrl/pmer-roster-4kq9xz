@@ -193,7 +193,7 @@ button.badge-btn{border:0;cursor:pointer;font-family:inherit;padding:0 9px}
 
 /* ── 요약 ─────────────────────────────── */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:10px;margin-bottom:14px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 14px;display:flex;flex-direction:column;justify-content:center;min-height:108px;min-width:0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 13px;display:flex;flex-direction:column;justify-content:center;height:112px;min-width:0;overflow:hidden}
 .tile .k{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
 .tile .v{margin:4px 0 0;font-size:25px;font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.15}
 .tile .v small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0}
@@ -1133,8 +1133,8 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     '<div class="tiles">' +
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
-      '<div class="tile hot"><p class="k">최다 업종</p><p class="v">' + esc(topIndShort) + ' <small>' + topInd.count + '명</small></p><p class="tile-note">' + esc(topInd.name) + '</p></div>' +
-      '<div class="tile"><p class="k">전공별</p><p class="v">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||""; if(k&&k!=="미기재") tc[k]=(tc[k]||0)+1; }); var ks=Object.keys(tc); var sum=ks.reduce(function(a,k){ return a+tc[k]; },0); return ks.length + '<small>개 · ' + sum + '명</small>'; })() + '</p><p class="tile-note">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||"미기재"; tc[k]=(tc[k]||0)+1; }); return Object.keys(tc).sort(function(a,b){ if(a==="미기재") return 1; if(b==="미기재") return -1; return tc[b]-tc[a]; }).map(function(k){ return k + ' ' + tc[k]; }).join(' · '); })() + '</p></div>' +
+      '<div class="tile hot"><p class="k">최다 업종</p><p class="v" style="font-size:20px;letter-spacing:-0.03em;white-space:nowrap">' + esc(topIndShort) + ' <small style="font-size:12px">' + topInd.count + '명</small></p><p class="tile-note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(topInd.name) + '</p></div>' +
+      '<div class="tile"><p class="k">전공별</p><p class="v">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||""; if(k&&k!=="미기재") tc[k]=(tc[k]||0)+1; }); var ks=Object.keys(tc); var sum=ks.reduce(function(a,k){ return a+tc[k]; },0); return ks.length + '<small>개 · ' + sum + '명</small>'; })() + '</p><p class="tile-note" style="font-size:10.5px;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||"미기재"; tc[k]=(tc[k]||0)+1; }); return Object.keys(tc).sort(function(a,b){ if(a==="미기재") return 1; if(b==="미기재") return -1; return tc[b]-tc[a]; }).map(function(k){ return k + ' ' + tc[k]; }).join('·'); })() + '</p></div>' +
     '</div>' +
 
     /* ① 업종별 네트워킹 */
