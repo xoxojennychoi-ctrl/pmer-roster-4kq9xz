@@ -195,9 +195,9 @@ button.badge-btn{border:0;cursor:pointer;font-family:inherit;padding:0 9px}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:10px;margin-bottom:14px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 13px;display:flex;flex-direction:column;justify-content:center;height:112px;min-width:0;overflow:hidden}
 .tile .k{margin:0;font-size:12.5px;font-weight:700;color:var(--muted)}
-.tile .v{margin:4px 0 0;font-size:28px;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.tile .v{margin:4px 0 0;font-size:26px;font-weight:800;color:var(--navy);letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
 .tile .v small{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
-.tile.hot .v{color:var(--coral);font-size:31px;letter-spacing:-.03em;line-height:1.1}
+.tile.hot .v{color:var(--coral);font-size:32px;letter-spacing:-.03em;line-height:1.1}
 .panelbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
 .panelbox h3{margin:0 0 10px;font-size:16.5px;font-weight:800;color:var(--navy)}
 .block-title{margin:20px 2px 8px;font-size:18px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
@@ -356,8 +356,8 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   .sheet,.sheet-backdrop{display:none!important}
 }
 .pmer-logo{display:inline-flex;align-items:center;justify-content:center;padding:5px 14px;border-radius:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.42);color:#fff;font-size:20px;font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.tile .v{font-size:28px;line-height:1.1}
-.tile.hot .v{font-size:31px;line-height:1.1}
+.tile .v{font-size:26px;line-height:1.1}
+.tile.hot .v{font-size:32px;line-height:1.1}
 </style>
 </head>
 <body>
@@ -1084,7 +1084,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
       '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
-      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:24px;letter-spacing:-0.035em">서울 ' + seoulN + '<small style="font-size:10px;margin-left:1px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
+      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:22px;letter-spacing:-0.035em">서울 ' + seoulN + '<small style="font-size:10px;margin-left:1px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
     '</div>' +
 
     /* ① 권역별 네트워킹 */
@@ -1135,7 +1135,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     '<div class="tiles">' +
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
-      '<div class="tile hot"><p class="k">최다 업종</p><p class="v" style="font-size:25px;letter-spacing:-0.04em">' + esc(topIndShort) + ' <small style="font-size:10.5px">' + topInd.count + '명</small></p><p class="tile-note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(topInd.name) + '</p></div>' +
+      '<div class="tile hot"><p class="k">최다 업종</p><p class="v" style="font-size:26px;letter-spacing:-0.045em">' + esc(topIndShort) + ' <small style="font-size:10.5px">' + topInd.count + '명</small></p><p class="tile-note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(topInd.name) + '</p></div>' +
       '<div class="tile"><p class="k">전공별</p><p class="v">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||""; if(k&&k!=="미기재") tc[k]=(tc[k]||0)+1; }); var ks=Object.keys(tc); var sum=ks.reduce(function(a,k){ return a+tc[k]; },0); return ks.length + '<small>개 · ' + sum + '명</small>'; })() + '</p><p class="tile-note" style="font-size:10.5px;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (function(){ var tc={}; RECORDS.forEach(function(r){ var k=r.track||r.major||"미기재"; tc[k]=(tc[k]||0)+1; }); return Object.keys(tc).sort(function(a,b){ if(a==="미기재") return 1; if(b==="미기재") return -1; return tc[b]-tc[a]; }).map(function(k){ return k + ' ' + tc[k]; }).join('·'); })() + '</p></div>' +
     '</div>' +
 
