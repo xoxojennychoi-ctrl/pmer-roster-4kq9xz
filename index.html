@@ -2,15 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#1F3864">
 <title>PM'er 명부</title>
-<meta name="robots" content="noindex, nofollow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="PM'er 명부">
-<meta property="og:description" content="한양대 부동산융합대학원 PM'er 명부 (60명) · 연락처·이메일·권역·업종별 조회">
-<meta property="og:site_name" content="PM'er 명부">
 <style>
 :root{
   --navy:#1F3864; --navy-2:#2B4C86; --forest:#2F5D50; --forest-2:#3D7363;
@@ -356,6 +353,8 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
   .sheet,.sheet-backdrop{display:none!important}
 }
 .pmer-logo{display:inline-flex;align-items:center;justify-content:center;padding:5px 14px;border-radius:10px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.42);color:#fff;font-size:20px;font-weight:900;letter-spacing:-0.02em;line-height:1.1;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.tile .v{font-size:30px;line-height:1.1}
+.tile.hot .v{font-size:25px;line-height:1.15}
 </style>
 </head>
 <body>
@@ -1082,7 +1081,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
       '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
-      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:20px;letter-spacing:-0.03em">서울 ' + seoulN + '<small style="font-size:10.5px;margin-left:2px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
+      '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:24px;letter-spacing:-0.035em">서울 ' + seoulN + '<small style="font-size:10px;margin-left:1px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
     '</div>' +
 
     /* ① 권역별 네트워킹 */
