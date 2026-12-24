@@ -1134,7 +1134,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">업종</p><p class="v">' + INDS.length + '<small>개 · ' + isum + '명</small></p><p class="tile-note">6개 업종 전원 분류</p></div>' +
       '<div class="tile hot"><p class="k">최다 업종</p><p class="v">' + esc(topIndShort) + ' <small>' + topInd.count + '명</small></p><p class="tile-note">' + esc(topInd.name) + '</p></div>' +
-      '<div class="tile"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p><p class="tile-note">' + esc(ZONES.filter(function(z){ return z.name !== topZone.name && z.name !== '미기재'; }).sort(function(a,b){ return b.count - a.count; }).slice(0,2).map(function(z){ return z.name + ' ' + z.count + '명'; }).join(' · ')) + '</p></div>' +
+      '<div class="tile"><p class="k">부동산 업종</p><p class="v">' + (function(){ var n=RECORDS.filter(function(r){ return r.industry !== "일반기업·비부동산"; }).length; return n + '<small>명 · ' + (n*100/TOTAL).toFixed(1) + '%</small>'; })() + '</p><p class="tile-note">' + (function(){ var b=RECORDS.filter(function(r){ return r.industry === "일반기업·비부동산"; }).length; return '비부동산 ' + b + '명 제외'; })() + '</p></div>' +
     '</div>' +
 
     /* ① 업종별 네트워킹 */
