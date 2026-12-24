@@ -1081,7 +1081,7 @@ table.matrix{width:100%;min-width:620px;border-collapse:separate;border-spacing:
     '<div class="tiles">' +
       '<div class="tile"><p class="k">총 인원</p><p class="v">' + TOTAL + '<small>명 · 명단 외 9명 포함</small></p><p class="tile-note">총원 60명</p></div>' +
       '<div class="tile"><p class="k">권역</p><p class="v">' + ZONES.length + '<small>개 · ' + zsum + '명</small></p><p class="tile-note">' + esc(ZONES.map(function(z){ return z.name + ' ' + z.count; }).join(' · ')) + '</p></div>' +
-      '<div class="tile hot"><p class="k">최다 권역</p><p class="v">' + esc(topZone.name) + ' <small>' + topZone.count + '명</small></p></div>' +
+      '<div class="tile hot"><p class="k">최다 권역</p><p class="v" style="font-size:32px;letter-spacing:-0.02em;line-height:1.1">' + esc(topZone.name) + ' <small style="font-size:14px">' + topZone.count + '명</small></p></div>' +
       '<div class="tile"><p class="k">지역 (시·도)</p><p class="v" style="font-size:17px;letter-spacing:-0.03em;white-space:nowrap">서울 ' + seoulN + '<small style="font-size:12px;letter-spacing:-0.02em;margin-left:3px">·경기 ' + gyeonggiN + (overseasN ? '·해외 ' + overseasN : '') + (regionMiss ? '·미기재 ' + regionMiss : '') + '</small></p></div>' +
     '</div>' +
 
